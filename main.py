@@ -55,7 +55,6 @@ for repo in repo_list:
     repo = repo.strip()
     if not repo:
         continue
-    print(f"::notice::Fetching repo '{repo}'")
     r = g.get_repo(repo)
     contributors = r.get_contributors()
     count: int = 0
@@ -63,4 +62,4 @@ for repo in repo_list:
         for c in contributors:
             f.write(f"{c.login}\n")
             count += 1
-    print(f"::notice::{count} lines written.")
+    print(f"::notice::{repo}: {count} lines written.")
