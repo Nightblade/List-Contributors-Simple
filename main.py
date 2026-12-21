@@ -34,8 +34,6 @@ repo_names: List[str] = os.environ.get("INPUT_REPO_NAMES")
 output_file: str = os.environ.get("INPUT_OUTPUT_FILE")
 access_token: str = os.environ.get("INPUT_ACCESS_TOKEN")
 
-print(f"::repo_names::\n{repo_names}")
-
 # raise an error if any of the required environment variables are ""
 for v, e in zip([repo_names, output_file, access_token], env_vars):
     if v is None or v == "":
