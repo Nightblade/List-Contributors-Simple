@@ -20,3 +20,4 @@ jobs:
       - run: |
           export LC_ALL=C && sort -fu contributors.txt | grep -v "github-actions" > contribs-dict.txt
           wc -l contribs-dict.txt
+          cat contributors.txt
