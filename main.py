@@ -34,7 +34,7 @@ repo_names: List[str] = os.environ.get("INPUT_REPO_NAMES")
 output_file: str = os.environ.get("INPUT_OUTPUT_FILE")
 access_token: str = os.environ.get("INPUT_ACCESS_TOKEN")
 
-# raise an error if any of the required environment variables are ""
+# raise an error if any of the required environment variables are None or ""
 for v, e in zip([repo_names, output_file, access_token], env_vars):
     if v is None or v == "":
         print(f"::error title={__app_name__}::{__version__} - {e} is required.")
