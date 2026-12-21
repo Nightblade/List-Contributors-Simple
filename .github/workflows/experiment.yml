@@ -9,7 +9,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: nightblade/list-contributors-simple@dev
+      - name: "--- run main.py from dev"
+        uses: nightblade/list-contributors-simple@dev
         with:
           repo_names: |
             pathofbuildingcommunity/pathofbuilding
