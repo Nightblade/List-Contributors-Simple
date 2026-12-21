@@ -20,7 +20,7 @@ from typing import List
 from github import Github
 
 __app_name__ = "List Contributors Simple"
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 
 
 env_vars = [
