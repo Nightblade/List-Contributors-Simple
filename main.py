@@ -29,7 +29,10 @@ env_vars = [
     "INPUT_ACCESS_TOKEN",
 ]
 
-# Get input from environment variables
+# print app name and version
+print(f"{__app_name__} {__version__}")
+
+# get input from environment variables
 repo_names: List[str] = os.environ.get("INPUT_REPO_NAMES")
 output_file: str = os.environ.get("INPUT_OUTPUT_FILE")
 access_token: str = os.environ.get("INPUT_ACCESS_TOKEN")
