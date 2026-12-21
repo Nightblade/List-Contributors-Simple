@@ -15,9 +15,8 @@ Raises:
 """
 
 import os
-from typing import List
 
-from github import Github
+from github import Auth, Github
 
 __app_name__ = "List Contributors Simple"
 __version__ = "1.1.3"
@@ -30,33 +29,38 @@ env_vars = [
 ]
 
 # print app name and version
-print(f"{__app_name__} {__version__}")
+print(f"::notice::{__app_name__} {__version__}")
 
 # get input from environment variables
-repo_names: List[str] = os.environ.get("INPUT_REPO_NAMES")
-output_file: str = os.environ.get("INPUT_OUTPUT_FILE")
-access_token: str = os.environ.get("INPUT_ACCESS_TOKEN")
+repo_names: str | None = os.environ.get("INPUT_REPO_NAMES")
+output_file: str | None = os.environ.get("INPUT_OUTPUT_FILE")
+access_token: str | None = os.environ.get("INPUT_ACCESS_TOKEN")
 
 # raise an error if any of the required environment variables are None or ""
 for v, e in zip([repo_names, output_file, access_token], env_vars):
     if v is None or v == "":
-        print(f"::error title={__app_name__}::{__version__} - {e} is required.")
+        print(f"::error::{e} is required.")
         raise ValueError(f"{e} is required.")
 
-workspace_path: str = os.environ.get("GITHUB_WORKSPACE")
-g: Github = Github(access_token)
+workspace_path: str = os.environ.get("GITHUB_WORKSPACE") or "."
+
+g: Github = Github(auth=Auth.Token(access_token))
 
 # listify repo_names
-repo_list: List[str] = repo_names.splitlines()
+repo_list: list[str] = repo_names.splitlines()
 
 # for each non-empty repo in repo_names, get each contributor in repo, get their login ID,
 # append to the output file
 for repo in repo_list:
-    if repo == "":
+    repo = repo.strip()
+    if not repo:
         continue
-    print(f"::fetching repo::'{repo}'")
+    print(f"::notice::Fetching repo '{repo}'")
     r = g.get_repo(repo)
     contributors = r.get_contributors()
+    count: int = 0
     with open(os.path.join(workspace_path, output_file), "a", encoding="utf-8") as f:
         for c in contributors:
             f.write(f"{c.login}\n")
+            count += 1
+    print(f"::notice::{count} lines written.")

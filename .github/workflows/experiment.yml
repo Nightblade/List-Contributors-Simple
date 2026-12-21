@@ -29,7 +29,7 @@ jobs:
       - name: "--- line count 'sorted.txt'"
         run: wc -l sorted.txt
 
-      - name: "--- remove \"github-actions\" from 'sorted.txt'"
+      - name: "--- remove 'github-actions' from 'sorted.txt'"
         run: grep -v "github-actions" sorted.txt > contribs-dict.txt || true
 
       - name: "--- line count 'contribs-dict.txt'"
