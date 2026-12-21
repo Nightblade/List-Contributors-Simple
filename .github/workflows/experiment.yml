@@ -9,15 +9,31 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: nightblade/list-contributors-simple@v1
+      - uses: nightblade/list-contributors-simple@dev
         with:
           repo_names: |
             pathofbuildingcommunity/pathofbuilding
             PathOfBuildingCommunity/PathOfBuilding-PoE2
           output_file: "contributors.txt"
-          access_token: ${{secrets.GITHUB_TOKEN}}
+          access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - run: |
-          export LC_ALL=C && sort -fu contributors.txt | grep -v "github-actions" > contribs-dict.txt
-          wc -l contribs-dict.txt
-          cat contributors.txt
+      - name: "--- line count 'contributors.txt'"
+        run: wc -l contributors.txt
+
+      - name: "--- list 'contributors.txt'"
+        run: cat contributors.txt
+
+      - name: "--- sort unique 'contributors.txt' to 'sorted.txt'"
+        run: export LC_ALL=C && sort -fu contributors.txt > sorted.txt
+
+      - name: "--- line count 'sorted.txt'"
+        run: wc -l sorted.txt
+
+      - name: "--- remove \"github-actions\" from 'sorted.txt'"
+        run: grep -v "github-actions" sorted.txt > contribs-dict.txt || true
+
+      - name: "--- line count 'contribs-dict.txt'"
+        run: wc -l contribs-dict.txt
+
+      - name: "--- list 'contribs-dict.txt'"
+        run: cat contribs-dict.txt
