@@ -2,6 +2,14 @@ name: Experiment
 
 on:
   workflow_dispatch:
+    inputs:
+      action_ref:
+        description: "Action version to run"
+        type: choice
+        default: "v1"
+        options:
+          - v1
+          - dev
 
 permissions: read-all
 
@@ -9,7 +17,18 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: "main.py"
+      - name: "main.py (v1)"
+        if: inputs.action_ref == 'v1'
+        uses: nightblade/list-contributors-simple@v1
+        with:
+          repo_names: |
+            pathofbuildingcommunity/pathofbuilding
+            PathOfBuildingCommunity/PathOfBuilding-PoE2
+          output_file: "contributors.txt"
+          access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: "main.py (dev)"
+        if: inputs.action_ref == 'dev'
         uses: nightblade/list-contributors-simple@dev
         with:
           repo_names: |
@@ -19,15 +38,9 @@ jobs:
           access_token: ${{ secrets.GITHUB_TOKEN }}
 
       - run: wc -l contributors.txt
-
       - run: cat contributors.txt
-
       - run: export LC_ALL=C && sort -fu contributors.txt > sorted.txt
-
       - run: wc -l sorted.txt
-
       - run: grep -v "github-actions" sorted.txt > contribs-dict.txt || true
-
       - run: wc -l contribs-dict.txt
-
       - run: cat contribs-dict.txt
